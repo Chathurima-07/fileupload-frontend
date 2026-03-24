@@ -5,10 +5,10 @@ function ImageUpload({ onUpload }) {
   const [previewUrl, setPreviewUrl] = useState(null);
   const [error, setError] = useState("");
 
-  // ✅ Validate file
+  
   const validateFile = (file) => {
     const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
-    const maxSize = 5 * 1024 * 1024; // 5MB
+    const maxSize = 5 * 1024 * 1024; 
 
     if (!allowedTypes.includes(file.type)) {
       return "Please select a valid image file (jpeg, png, webp, gif)";
@@ -21,7 +21,7 @@ function ImageUpload({ onUpload }) {
     return null;
   };
 
-  // ✅ Handle file selection
+  
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -37,7 +37,7 @@ function ImageUpload({ onUpload }) {
 
     setError("");
 
-    // Clean old preview
+    
     if (previewUrl) {
       URL.revokeObjectURL(previewUrl);
     }
@@ -48,7 +48,7 @@ function ImageUpload({ onUpload }) {
     setPreviewUrl(newPreview);
   };
 
-  // ✅ Cleanup memory
+ 
   useEffect(() => {
     return () => {
       if (previewUrl) {
@@ -57,7 +57,7 @@ function ImageUpload({ onUpload }) {
     };
   }, [previewUrl]);
 
-  // ✅ Submit
+  
   const handleSubmit = (e) => {
     e.preventDefault();
 
